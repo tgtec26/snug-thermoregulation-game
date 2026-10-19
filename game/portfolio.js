@@ -72,8 +72,12 @@ export function createPortfolioRequestTracker() {
     invalidate() {
       revision += 1;
     },
+    mount() {
+      mounted = true;
+    },
     unmount() {
       mounted = false;
+      revision += 1;
     },
     isCurrent(/** @type {number} */ snapshot) {
       return mounted && revision === snapshot;

@@ -86,7 +86,10 @@ export function PortfolioSubmitter({
   const inputRef = useRef<HTMLInputElement>(null);
   const requestTrackerRef = useRef(createPortfolioRequestTracker());
 
-  useEffect(() => () => { requestTrackerRef.current.unmount(); }, []);
+  useEffect(() => {
+    requestTrackerRef.current.mount();
+    return () => { requestTrackerRef.current.unmount(); };
+  }, []);
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
   useEffect(() => {
     let alive = true;

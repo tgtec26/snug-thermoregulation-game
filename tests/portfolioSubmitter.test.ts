@@ -21,6 +21,15 @@ describe('portfolio async request guard', () => {
     expect(tracker.isCurrent(tracker.snapshot())).toBe(true);
   });
 
+  it('accepts a fresh preview after the development Strict Mode effect remount', () => {
+    const tracker = createPortfolioRequestTracker();
+    const old = tracker.snapshot();
+    tracker.unmount();
+    tracker.mount();
+    expect(tracker.isCurrent(old)).toBe(false);
+    expect(tracker.isCurrent(tracker.snapshot())).toBe(true);
+  });
+
   it('discards async completion after unmount', () => {
     const tracker = createPortfolioRequestTracker();
     const request = tracker.snapshot();
