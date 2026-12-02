@@ -28,6 +28,7 @@ export function updatePreviewObjectUrl(params: {
 export function createPortfolioRequestTracker(): {
   snapshot(): number;
   invalidate(): void;
+  mount(): void;
   unmount(): void;
   isCurrent(snapshot: number): boolean;
 };
